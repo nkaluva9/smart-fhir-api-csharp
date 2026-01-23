@@ -34,6 +34,9 @@ public class AuthorizationController : ControllerBase
         var application = await _applicationManager.FindByClientIdAsync(request.ClientId ?? string.Empty) ??
             throw new InvalidOperationException("The application details cannot be found.");
 
+        // TODO: Implement proper user authentication
+        // This is a placeholder for development/testing only
+        // In production, replace with actual identity provider integration
         var userId = "test-user-id";
         var userName = "test-user";
 

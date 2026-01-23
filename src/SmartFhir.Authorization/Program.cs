@@ -53,11 +53,18 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
-    await context.Database.EnsureCreatedAsync();
+    
+    // For development: ensure database exists. In production, use proper migrations.
+    if (app.Environment.IsDevelopment())
+    {
+        await context.Database.EnsureCreatedAsync();
+    }
 
     var manager = scope.ServiceProvider.GetRequiredService<IOpenIddictApplicationManager>();
     
-    if (await manager.FindByClientIdAsync(AuthorizationConfig.TestClient.ClientId) == null)
+    // Register test client only in development
+    if (app.Environment.IsDevelopment() && 
+        await manager.FindByClientIdAsync(AuthorizationConfig.TestClient.ClientId) == null)
     {
         await manager.CreateAsync(new OpenIddictApplicationDescriptor
         {

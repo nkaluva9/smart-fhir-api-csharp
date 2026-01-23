@@ -29,7 +29,8 @@ public static class AuthorizationConfig
     public static class TestClient
     {
         public const string ClientId = "postman-client";
-        public const string ClientSecret = "secret";
+        // NOTE: For production, use secure random values and store in secure configuration/key vault
+        public const string ClientSecret = "secret"; // Development only
         public const string RedirectUri = "https://oauth.pstmn.io/v1/callback";
     }
 }
