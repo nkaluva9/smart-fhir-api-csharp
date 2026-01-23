@@ -1,0 +1,6 @@
+@SmartFhir.Authorization_HostAddress = http://localhost:5181
+
+GET {{SmartFhir.Authorization_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
