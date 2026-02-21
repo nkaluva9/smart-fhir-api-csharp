@@ -14,10 +14,5 @@ public class FhirResourceValidator : AbstractValidator<Resource>
         RuleFor(x => x.TypeName)
             .NotEmpty()
             .WithMessage("Resource type is required");
-
-        RuleFor(x => x.Id)
-            .NotEmpty()
-            .When(x => x != null)
-            .WithMessage("Resource ID is required for validation");
     }
 }

@@ -29,7 +29,7 @@ public class FhirService : IFhirService
     public async Task<Resource?> GetResourceByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var entity = await _repository.GetByIdAsync(id, cancellationToken);
-        if (entity == null || entity.IsDeleted)
+        if (entity == null)
         {
             return null;
         }
@@ -217,7 +217,7 @@ public class FhirService : IFhirService
 
         foreach (var filter in parameters.Filters)
         {
-            queryParams.Add($"{filter.Key}={filter.Value}");
+            queryParams.Add($"{Uri.EscapeDataString(filter.Key)}={Uri.EscapeDataString(filter.Value)}");
         }
 
         return $"{parameters.ResourceType}?{string.Join("&", queryParams)}";

@@ -72,8 +72,12 @@ public class FhirRepository : IFhirRepository
         if (existing == null)
             throw new InvalidOperationException($"Resource with ID {entity.Id} not found.");
 
+        if (entity.Version != existing.Version + 1)
+            throw new InvalidOperationException(
+                $"Version conflict for resource {entity.Id}: expected version {existing.Version + 1}, got {entity.Version}.");
+
         existing.ResourceJson = entity.ResourceJson;
-        existing.Version++;
+        existing.Version = entity.Version;
         existing.LastUpdated = DateTime.UtcNow;
 
         await _context.SaveChangesAsync(cancellationToken);
